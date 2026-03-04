@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md rounded-2xl bg-white p-8 shadow-lg">
+  <h2 class="text-xl font-semibold text-brand-800">Admin Login</h2>
+  <form method="post" class="mt-5 space-y-4">
+    <div>
+      <label class="mb-1 block text-sm font-medium">Admin ID</label>
+      <input type="text" name="admin_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-600" />
+    </div>
+    <div>
+      <label class="mb-1 block text-sm font-medium">Password</label>
+      <input type="password" name="password" required class="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-600" />
+    </div>
+    <button class="w-full rounded-lg bg-brand-700 px-4 py-2 text-white hover:bg-brand-800">Sign In</button>
+  </form>
+</div>
+{% endblock %}

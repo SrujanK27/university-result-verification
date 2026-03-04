@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Student Login{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md rounded-2xl bg-white p-8 shadow-lg">
+  <h2 class="text-xl font-semibold text-cyan-800">Student Login</h2>
+  <form method="post" class="mt-5 space-y-4">
+    <div>
+      <label class="mb-1 block text-sm font-medium">Registration Number (USN)</label>
+      <input type="text" name="usn" required minlength="7" maxlength="7" pattern="[0-9A-Za-z]{7}" class="w-full rounded-lg border border-slate-300 px-3 py-2 uppercase outline-none focus:border-cyan-600" placeholder="23CS033" />
+    </div>
+    <div>
+      <label class="mb-1 block text-sm font-medium">Date of Birth</label>
+      <input type="text" name="dob" required pattern="\d{2}-\d{2}-\d{4}" class="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-cyan-600" placeholder="dd-mm-yyyy" />
+    </div>
+    <button class="w-full rounded-lg bg-cyan-700 px-4 py-2 text-white hover:bg-cyan-800">Verify Result</button>
+  </form>
+</div>
+{% endblock %}

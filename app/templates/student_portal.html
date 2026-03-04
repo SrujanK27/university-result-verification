@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Student Result Portal{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-4xl rounded-2xl bg-white p-7 shadow-lg">
+  <div class="flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500">Official Semester Result</p>
+      <h2 class="text-2xl font-bold text-brand-800">{{ student.student_name }}</h2>
+      <p class="text-sm text-slate-600">USN: {{ student.usn }} | Semester: {{ student.semester }}</p>
+    </div>
+    <div class="rounded-lg bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
+      Result Status: {{ student.result_status }}
+    </div>
+  </div>
+
+  <div class="mt-5 overflow-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-100 text-slate-700">
+        <tr>
+          <th class="px-3 py-2">Subject Code</th>
+          <th class="px-3 py-2">Subject Name</th>
+          <th class="px-3 py-2">Marks</th>
+          <th class="px-3 py-2">Max Marks</th>
+          <th class="px-3 py-2">Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in marks %}
+          <tr class="border-b border-slate-100">
+            <td class="px-3 py-2">{{ item.code }}</td>
+            <td class="px-3 py-2">{{ item.subject_name }}</td>
+            <td class="px-3 py-2">{{ item.marks }}</td>
+            <td class="px-3 py-2">{{ item.max_marks }}</td>
+            <td class="px-3 py-2">{{ item.grade }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-5 grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
+    <div>
+      <p class="text-xs uppercase text-slate-500">SGPA</p>
+      <p class="text-lg font-bold">{{ student.sgpa }}</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase text-slate-500">CGPA</p>
+      <p class="text-lg font-bold">{{ student.cgpa }}</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase text-slate-500">Helpdesk</p>
+      <p class="text-lg font-bold">{{ helpdesk }}</p>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="{{ url_for('download_result_pdf') }}" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800">Download Result PDF</a>
+    <a href="{{ url_for('apply_service', application_type='photocopy') }}" class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700">Apply for Photocopy</a>
+    <a href="{{ url_for('apply_service', application_type='revaluation') }}" class="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800">Apply for Revaluation</a>
+    <a href="{{ url_for('logout') }}" class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">Logout</a>
+  </div>
+</section>
+{% endblock %}

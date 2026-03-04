@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="rounded-xl bg-white p-5 shadow">
+    <p class="text-sm text-slate-500">Total Login Attempts</p>
+    <h3 class="mt-2 text-2xl font-bold text-brand-700">{{ metrics.total_login_attempts }}</h3>
+  </article>
+  <article class="rounded-xl bg-white p-5 shadow">
+    <p class="text-sm text-slate-500">Result Views</p>
+    <h3 class="mt-2 text-2xl font-bold text-emerald-700">{{ metrics.result_views }}</h3>
+  </article>
+  <article class="rounded-xl bg-white p-5 shadow">
+    <p class="text-sm text-slate-500">Parent Email Success</p>
+    <h3 class="mt-2 text-2xl font-bold text-sky-700">{{ metrics.email_success }}</h3>
+  </article>
+  <article class="rounded-xl bg-white p-5 shadow">
+    <p class="text-sm text-slate-500">Parent Email Failed</p>
+    <h3 class="mt-2 text-2xl font-bold text-rose-700">{{ metrics.email_failed }}</h3>
+  </article>
+</section>
+
+<section class="mt-5 grid gap-4 md:grid-cols-2">
+  <article class="rounded-xl bg-white p-5 shadow">
+    <h3 class="text-sm font-semibold text-slate-700">Service Applications</h3>
+    <div class="mt-4 grid grid-cols-2 gap-4">
+      <div class="rounded-lg bg-amber-50 p-4 text-center">
+        <p class="text-xs uppercase text-amber-700">Photocopy</p>
+        <p class="text-2xl font-bold text-amber-800">{{ metrics.photocopy_count }}</p>
+      </div>
+      <div class="rounded-lg bg-indigo-50 p-4 text-center">
+        <p class="text-xs uppercase text-indigo-700">Revaluation</p>
+        <p class="text-2xl font-bold text-indigo-800">{{ metrics.revaluation_count }}</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rounded-xl bg-white p-5 shadow">
+    <h3 class="text-sm font-semibold text-slate-700">Student Logins vs Parent Email Sends</h3>
+    <canvas id="portalChart" class="mt-4 h-44"></canvas>
+  </article>
+</section>
+
+<section class="mt-6 rounded-xl bg-white p-5 shadow">
+  <h3 class="text-base font-semibold">Student Management Table</h3>
+  <div class="mt-4 overflow-auto">
+    <table class="w-full min-w-[850px] text-left text-sm">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-3 py-2">USN</th>
+          <th class="px-3 py-2">DOB</th>
+          <th class="px-3 py-2">Name</th>
+          <th class="px-3 py-2">Semester</th>
+          <th class="px-3 py-2">SGPA</th>
+          <th class="px-3 py-2">Result</th>
+          <th class="px-3 py-2">Parent Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+          <tr class="border-b border-slate-100">
+            <td class="px-3 py-2 font-medium">{{ s.usn }}</td>
+            <td class="px-3 py-2">{{ s.dob }}</td>
+            <td class="px-3 py-2">{{ s.student_name }}</td>
+            <td class="px-3 py-2">{{ s.semester }}</td>
+            <td class="px-3 py-2">{{ s.sgpa }}</td>
+            <td class="px-3 py-2">{{ s.result_status }}</td>
+            <td class="px-3 py-2">{{ s.parent_email }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  const ctx = document.getElementById('portalChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Student Logins', 'Parent Emails Sent'],
+      datasets: [{
+        label: 'Count',
+        data: [{{ metrics.student_logins }}, {{ metrics.parent_email_sends }}],
+        backgroundColor: ['#0369a1', '#2563eb'],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      }
+    }
+  });
+</script>
+{% endblock %}
